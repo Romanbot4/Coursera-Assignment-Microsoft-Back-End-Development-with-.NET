@@ -1,0 +1,82 @@
+@UserManagementAPI_HostAddress = http://localhost:5009
+@token = hr-department-token-2024
+
+GET {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+GET {{UserManagementAPI_HostAddress}}/api/users/1
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+POST {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "firstName": "Thura",
+  "lastName": "Kyaw",
+  "email": "thura.kyaw@techhive.com",
+  "department": "Finance"
+}
+
+###
+
+PUT {{UserManagementAPI_HostAddress}}/api/users/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "firstName": "Aung",
+  "lastName": "Min",
+  "email": "aung.min@techhive.com",
+  "department": "Operations"
+}
+
+###
+
+DELETE {{UserManagementAPI_HostAddress}}/api/users/2
+Authorization: Bearer {{token}}
+
+###
+
+GET {{UserManagementAPI_HostAddress}}/api/users/abc
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+POST {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "firstName": "a ",
+  "lastName": "b ",
+  "email": "pad@techhive.com",
+  "department": "IT"
+}
+
+###
+
+GET {{UserManagementAPI_HostAddress}}/api/users
+Accept: application/json
+
+###
+
+GET {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer not-a-real-token
+Accept: application/json
+
+###
+
+GET {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer {{token}}
+X-Correlation-ID: audit-trace-001
+Accept: application/json
+
+###
